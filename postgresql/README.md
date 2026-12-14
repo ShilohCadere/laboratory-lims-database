@@ -10,7 +10,7 @@ This branch starts a fresh design from [ETI's original requirements](../LIMS%20R
 psql -c 'SELECT current_database(), current_user;'
 ```
 
-Expect `lims` and `codespace`. Run `psql` for interactive SQL and `\q` to exit. The development server uses a private Unix socket with peer authentication. Restarting the container reuses the database. Rebuilding or deleting the container can erase it. Commit your SQL and synthetic fixtures so you can recreate your work.
+Expect `lims` and `vscode`. Run `psql` for interactive SQL and `\q` to exit. The development server uses a private Unix socket with peer authentication. Restarting the container reuses the database. Rebuilding or deleting the container can erase it. Commit your SQL and synthetic fixtures so you can recreate your work.
 
 ## Exercise 1 · Projects and samples
 
