@@ -2,6 +2,11 @@
 set -euo pipefail
 export PATH="/usr/lib/postgresql/15/bin:$PATH"
 export PGHOST="$HOME/.lims-postgres" PGUSER=vscode PGDATABASE=lims
+if [[ ! -x /usr/lib/postgresql/15/bin/initdb || ! -x /usr/lib/postgresql/15/bin/psql ]]; then
+    echo "Installing PostgreSQL 15 for this container..."
+    sudo -n apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update
+    sudo -n env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=60 install -y --no-install-recommends postgresql-15 postgresql-client-15
+fi
 data="$PGHOST/data"
 mkdir -p "$PGHOST"
 chmod 700 "$PGHOST"
