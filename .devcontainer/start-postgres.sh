@@ -7,8 +7,9 @@ exec 9>"$PGHOST/start.lock"
 flock -w 180 9
 if ! compgen -G '/usr/lib/postgresql/*/bin/initdb' >/dev/null || ! command -v psql >/dev/null; then
     echo "Installing PostgreSQL for this workspace..."
-    sudo -n apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update
-    sudo -n env DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=90 install -y --no-install-recommends postgresql postgresql-client
+    sources=(-o Dir::Etc::sourceparts=- -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/debian.sources)
+    sudo -n apt-get "${sources[@]}" -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update
+    sudo -n env DEBIAN_FRONTEND=noninteractive apt-get "${sources[@]}" -o DPkg::Lock::Timeout=90 install -y --no-install-recommends postgresql-15 postgresql-client-15
 fi
 data="$PGHOST/data"
 if [[ -s "$data/PG_VERSION" ]]; then
