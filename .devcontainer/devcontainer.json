@@ -1,0 +1,19 @@
+{
+  "name": "LIMS PostgreSQL",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "vscode",
+  "remoteEnv": {
+    "PGHOST": "/home/vscode/.lims-postgres",
+    "PGDATABASE": "lims",
+    "PGUSER": "vscode"
+  },
+  "postStartCommand": "bash .devcontainer/start-postgres.sh",
+  "waitFor": "postStartCommand",
+  "portsAttributes": {
+    "5432": {
+      "onAutoForward": "ignore"
+    }
+  }
+}
