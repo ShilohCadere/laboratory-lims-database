@@ -1,0 +1,29 @@
+name: LIMS workspace check
+on:
+  push:
+    branches: [postgresql-rebuild]
+    paths: ['.devcontainer/**', '.github/workflows/lims-workspace.yml']
+permissions:
+  contents: read
+jobs:
+  startup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test first connection and reconnect
+        run: |
+          set -eu
+          config=.devcontainer/devcontainer.json
+          image=$(jq -er .image "$config")
+          user=$(jq -er .remoteUser "$config")
+          docker run --rm --user "$user" -v "$PWD:/workspace:ro" -w /workspace \
+            --env-file <(jq -r '.remoteEnv | to_entries[] | "\(.key)=\(.value)"' "$config") \
+            "$image" bash -ec '
+              bash .devcontainer/start-postgres.sh
+              psql -X -v ON_ERROR_STOP=1 -c "CREATE TABLE smoke(id integer); INSERT INTO smoke VALUES (1);"
+              bash .devcontainer/start-postgres.sh
+              test "$(psql -XAtc "SELECT id FROM smoke")" = 1
+            '
