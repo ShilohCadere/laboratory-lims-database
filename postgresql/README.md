@@ -4,13 +4,13 @@ This branch starts a fresh design from [ETI's original requirements](../LIMS%20R
 
 ## Start a session
 
-[Open the rebuild branch in Codespaces](https://codespaces.new/ShilohCadere/laboratory-lims-database/tree/postgresql-rebuild). After setup, run this in the terminal.
+[Open the rebuild branch in Codespaces](https://codespaces.new/ShilohCadere/laboratory-lims-database/tree/postgresql-rebuild). The editor opens first. PostgreSQL setup runs after attachment and prints the server version when ready. Reconnecting checks the existing database. To check the session, run the following in the terminal.
 
 ```sh
 psql -c 'SELECT current_database(), current_user;'
 ```
 
-Expect `lims` and `vscode`. Run `psql` for interactive SQL and `\q` to exit. The development server uses a private Unix socket with peer authentication. Restarting the container reuses the database. Rebuilding or deleting the container can erase it. Commit your SQL and synthetic fixtures so you can recreate your work.
+Expect `lims` and `codespace`. Run `psql` for interactive SQL and `\q` to exit. The development server uses a private Unix socket with peer authentication. Restarting the container reuses the database. Rebuilding or deleting the container can erase it. Commit your SQL and synthetic fixtures so you can recreate your work.
 
 ## Exercise 1 · Projects and samples
 
