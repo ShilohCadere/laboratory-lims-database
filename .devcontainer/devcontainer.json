@@ -1,11 +1,11 @@
 {
   "name": "LIMS PostgreSQL",
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "remoteUser": "codespace",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "remoteUser": "vscode",
   "remoteEnv": {
-    "PGHOST": "/home/codespace/.lims-postgres",
+    "PGHOST": "/home/vscode/.lims-postgres",
     "PGDATABASE": "lims",
-    "PGUSER": "codespace"
+    "PGUSER": "vscode"
   },
   "postAttachCommand": "bash .devcontainer/start-postgres.sh",
   "portsAttributes": {
