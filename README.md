@@ -1,5 +1,7 @@
 # Laboratory LIMS Database
 
+> **Newer work:** See the [PostgreSQL demo](https://github.com/ShilohCadere/laboratory-lims-database/blob/postgresql-rebuild/postgresql/README.md) for sample location, custody handoffs, and late-scan handling. This page documents the original Oracle version.
+
 ## At a Glance
 
 - Requirements-driven Oracle SQL laboratory information management system (LIMS).
